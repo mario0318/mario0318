@@ -281,7 +281,7 @@ const audioVault = {
   async load() {
     if (this.tracks) return this.tracks;
     try {
-      const r = await fetch('tracks.json', { cache: 'no-store' });
+      const r = await fetch('/tracks.json', { cache: 'no-store' });
       this.tracks = r.ok ? await r.json() : [];
     } catch { this.tracks = []; }
     return this.tracks;
@@ -486,7 +486,7 @@ async function boot() {
   });
 
   try {
-    const r = await fetch('commands.public.json', { cache: 'no-store' });
+    const r = await fetch('/commands.public.json', { cache: 'no-store' });
     registry = (await r.json()).commands || [];
   } catch { registry = []; }
 

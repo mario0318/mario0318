@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 
 const PORT = 31818;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
+const TERMINAL_URL = `${BASE_URL}/terminal/`;
 let server;
 
 test.use({
@@ -56,7 +57,7 @@ async function openTerminal(page, viewport) {
       ]),
     }),
   );
-  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+  await page.goto(TERMINAL_URL, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#term')).toBeVisible();
   await expect(page.locator('#cmd')).toBeFocused();
 }
@@ -102,7 +103,7 @@ async function expectNoDocumentOverflow(page) {
 test('fallback project links do not flash before terminal boot', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('**/terminal.js', () => {});
-  await page.goto(BASE_URL, { waitUntil: 'commit' });
+  await page.goto(TERMINAL_URL, { waitUntil: 'commit' });
   await page.waitForSelector('#fallback-nav', { state: 'attached' });
 
   const preBoot = await page.evaluate(() => {

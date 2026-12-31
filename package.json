@@ -11,7 +11,8 @@
     "test:sungolog:browser": "playwright test tests/sungolog.browser.spec.mjs",
     "import:audio-vault": "node scripts/import-audio-vault.mjs",
     "sync:audio-vault": "powershell -ExecutionPolicy Bypass -File scripts/sync-audio-vault-gcs.ps1",
-    "validate:orbit": "node scripts/validate-orbital-map.js"
+    "validate:orbit": "node scripts/validate-orbital-map.js",
+    "test:routes": "node --test tests/terminal-routes.test.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -292,6 +292,16 @@ const server = http.createServer((request, response) => {
     redirect(response, `/${query}`);
     return;
   }
+  if (pathname === "/terminal" || pathname === "/terminal/index.html") {
+    redirect(response, `/terminal/${query}`);
+    return;
+  }
+
+  if (pathname === "/terminal/") {
+    serveFile(path.join(rootDir, "index.html"), response);
+    return;
+  }
+
   if (pathname === "/orbital") {
     redirect(response, `/orbital.html${query}`);
     return;

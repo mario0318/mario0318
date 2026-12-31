@@ -12,6 +12,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  pull_request:
 
 env:
   GCP_WIF_PROVIDER: projects/242365228416/locations/global/workloadIdentityPools/github/providers/mario0318-repo
@@ -22,7 +23,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:routes
+      - run: npm run validate:orbit
+      - run: npm run test:sungolog
+
   deploy:
+    if: github.event_name != 'pull_request'
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -62,7 +78,7 @@ jobs:
           url=$(gcloud run services describe mario0318-site --region us-central1 --project r3-m318 --format=json | jq -r '.status.traffic[] | select(.tag=="ci-candidate") | .url')
           echo "candidate: $url"
           test -n "$url"
-          for path in / /sungolog/ /api/sungolog/status; do
+          for path in / /terminal/ /terminal.js /terminal.css /commands.public.json /tracks.json /sungolog/ /api/sungolog/status; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$url$path")
             echo "$path -> $code"
             test "$code" = "200"
