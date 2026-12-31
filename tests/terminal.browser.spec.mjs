@@ -187,8 +187,8 @@ test('theme dots switch themes without reloading and retain the selected theme',
   await page.getByRole('button', { name: 'Green retro terminal' }).click();
   await expect(page.locator('body')).toHaveClass(/theme-green/);
   await expect(page.getByRole('button', { name: 'Green retro terminal' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('link', { name: 'R3LABS' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'R3LABS' })).toHaveAttribute('href', 'https://raul3.com');
+  await expect(page.getByRole('link', { name: 'RAUL3', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'RAUL3', exact: true })).toHaveAttribute('href', 'https://raul3.com');
   await expectNoDocumentOverflow(page);
 
   await page.setViewportSize({ width: 320, height: 568 });
@@ -197,7 +197,7 @@ test('theme dots switch themes without reloading and retain the selected theme',
   await page.getByRole('button', { name: 'Grey default terminal' }).click();
   await expect(page.locator('body')).not.toHaveClass(/theme-green|theme-blue/);
   await expect(page.getByRole('button', { name: 'Grey default terminal' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('link', { name: 'R3LABS' })).toBeHidden();
+  await expect(page.getByRole('link', { name: 'RAUL3', exact: true })).toBeHidden();
 });
 
 test('help output is visually dimmer than command text', async ({ page }) => {
