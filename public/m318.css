@@ -11,3 +11,8 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.review,.filter{display:none}.panel[hidden]{display:block!important}.site,.plan{break-before:page}.card[hidden]{display:flex}.grid{grid-template-columns:repeat(2,1fr)}.card{break-inside:avoid}}
 
 body.site{min-height:100vh}.site .wrap{max-width:1190px}.site a:focus-visible{outline:3px solid #87e5f0;outline-offset:4px}
+
+@media (max-width: 730px) {
+  .navlinks { gap: 2px 12px; }
+  .navlinks a { display: inline-flex; align-items: center; min-height: 44px; }
+}

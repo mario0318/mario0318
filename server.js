@@ -51,6 +51,16 @@ function serveFile(filePath, response) {
       "Content-Type": contentType,
       "Cache-Control": cacheControl
     });
+    // Keep cross-site navigation inside the paired design previews.
+    if (extension === ".html" && response.req.headers.host === "design-review---mario0318-site-i6b3ptiauq-uc.a.run.app") {
+      const previewOrigin = "https://design-review---raul3-site-i6b3ptiauq-uc.a.run.app";
+      const page = data.toString("utf8").replace(
+        /(<a\s[^>]*?href=")https:\/\/raul3\.com(?=[/"])/gi,
+        "$1" + previewOrigin
+      );
+      response.end(page);
+      return;
+    }
     response.end(data);
   });
 }
