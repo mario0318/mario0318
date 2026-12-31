@@ -21,7 +21,8 @@ test('terminal alias and original routes', async (t) => {
   const html = await root.text();
   const terminal = await fetch(`${base}/terminal/`);
   assert.equal(terminal.status, 200);
-  assert.equal(await terminal.text(), html);
+  assert.match(html, /M318/);
+  assert.match(await terminal.text(), /mario0318 terminal/);
   for (const route of ['/terminal?x=y', '/terminal/index.html?x=y']) {
     const response = await fetch(`${base}${route}`, { redirect: 'manual' });
     assert.equal(response.status, 301);

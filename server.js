@@ -298,9 +298,12 @@ const server = http.createServer((request, response) => {
   }
 
   if (pathname === "/terminal/") {
-    serveFile(path.join(rootDir, "index.html"), response);
+    serveFile(path.join(rootDir, "terminal", "index.html"), response);
     return;
   }
+
+  const companyAnchors = { "/products": "products", "/products/": "products", "/services": "services", "/services/": "services", "/about": "company-about", "/about/": "company-about", "/contact": "company-about", "/contact/": "company-about" };
+  if (companyAnchors[pathname]) { redirect(response, `/${query}#${companyAnchors[pathname]}`); return; }
 
   if (pathname === "/orbital") {
     redirect(response, `/orbital.html${query}`);

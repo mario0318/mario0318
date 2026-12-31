@@ -105,7 +105,7 @@ const portalContent = {
 };
 
 const raul3Links = [
-  ['Raul3', 'https://raul3.com', 'the builder site'],
+  ['Raul3', 'https://raul3.com', 'Raul’s personal portfolio'],
   ['dapp.cam', 'https://dapp.cam', 'a visual conversation camera'],
   ['sprime.io', 'https://sprime.io', 'privacy-preserving age verification'],
   ['Analemma Studio', 'https://raul3.com/analemma/', 'interactive 3D solar geometry'],
@@ -116,7 +116,7 @@ const raul3Links = [
 
 function openPortal(id, data) {
   el.portal.querySelector('#portal-title').textContent =
-    id === 'raul3' ? 'R3 Labs / mario0318'
+    id === 'raul3' ? 'Raul3 / portfolio'
     : id === 'identity' ? 'mario0318'
     : id === 'projects' ? 'things that got built'
     : id === 'contact' ? 'reach out'

@@ -2,7 +2,7 @@
   "name": "mario0318 terminal",
   "short_name": "mario0318",
   "description": "Projects, experiments, and other signals from mario0318.",
-  "start_url": "/",
+  "start_url": "/terminal/",
   "display": "standalone",
   "background_color": "#0a0b0d",
   "theme_color": "#0a0b0d",
@@ -34,5 +34,7 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/",
+  "scope": "/"
 }
