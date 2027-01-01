@@ -34,4 +34,11 @@ test('terminal alias and original routes', async (t) => {
     assert.doesNotMatch(response.headers.get('content-type'), /text\/html/, route);
   }
   assert.equal((await fetch(`${base}/terminal/not-found`)).status, 404);
+  const sitemap = await (await fetch(base+'/sitemap.xml')).text();
+  for(const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const url = new URL(match[1]);
+    const page = await fetch(base+url.pathname, {redirect:'manual'});
+    assert.equal(page.status,200,url.pathname);
+    assert.ok((await page.text()).includes('href="'+url.href+'"'),url.href);
+  }
 });

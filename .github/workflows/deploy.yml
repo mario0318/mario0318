@@ -78,12 +78,16 @@ jobs:
           url=$(gcloud run services describe mario0318-site --region us-central1 --project r3-m318 --format=json | jq -r '.status.traffic[] | select(.tag=="ci-candidate") | .url')
           echo "candidate: $url"
           test -n "$url"
-          for path in / /terminal/ /terminal.js /terminal.css /commands.public.json /tracks.json /sungolog/ /api/sungolog/status; do
+          for path in / /terminal/ /terminal.js /terminal.css /commands.public.json /tracks.json /sungolog/ /api/sungolog/status /robots.txt /sitemap.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$url$path")
             echo "$path -> $code"
             test "$code" = "200"
           done
           curl -s "$url/api/sungolog/status" | jq -e '.configured == true' > /dev/null
+          curl -fsS "$url/" -o /tmp/m318-home.html
+          grep -q "<title>M318" /tmp/m318-home.html
+          curl -fsS "$url/terminal/" -o /tmp/m318-terminal.html
+          grep -q 'id="cmd"' /tmp/m318-terminal.html
 
       - name: promote to 100% traffic
         run: gcloud run services update-traffic mario0318-site --region us-central1 --project r3-m318 --to-latest --quiet

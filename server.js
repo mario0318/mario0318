@@ -313,7 +313,7 @@ const server = http.createServer((request, response) => {
   }
 
   const companyAnchors = { "/products": "products", "/products/": "products", "/services": "services", "/services/": "services", "/about": "company-about", "/about/": "company-about", "/contact": "company-about", "/contact/": "company-about" };
-  if (companyAnchors[pathname]) { redirect(response, `/${query}#${companyAnchors[pathname]}`); return; }
+  if (Object.hasOwn(companyAnchors, pathname)) { redirect(response, `/${query}#${companyAnchors[pathname]}`); return; }
 
   if (pathname === "/orbital") {
     redirect(response, `/orbital.html${query}`);
