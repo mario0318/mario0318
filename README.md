@@ -18,3 +18,6 @@ i build websites, tools, and interfaces. some of it exists due to forces beyond 
 * <img src="https://windhawk.net/favicon.ico" width="16" height="16" alt=""> Windhawk mods: [On-Screen Indicator Position](https://windhawk.net/mods/on-screen-indicator-position) puts the Windows 11 volume and brightness popups anywhere on screen, [SnapSentry](https://windhawk.net/mods/snap-sentry) watches your screenshots folder so you can deal with each capture straight from a notification, and [No-Click Touchpad](https://windhawk.net/mods/no-click-touchpad-tap-and-hold) turns a corner tap into a right-click and a two-finger hold into a drag, for touchpads whose click button gave up.
 
 reach me at [hi@mario0318.com](mailto:hi@mario0318.com).
+
+
+M318 is the proposed company-site identity. The original interactive terminal is available at [/terminal/](https://mario0318.com/terminal/); Raul’s personal portfolio is at [raul3.com](https://raul3.com/).

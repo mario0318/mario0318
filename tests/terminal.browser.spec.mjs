@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 
 const PORT = 31818;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
+const TERMINAL_URL = `${BASE_URL}/terminal/`;
 let server;
 
 test.use({
@@ -56,7 +57,7 @@ async function openTerminal(page, viewport) {
       ]),
     }),
   );
-  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+  await page.goto(TERMINAL_URL, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#term')).toBeVisible();
   await expect(page.locator('#cmd')).toBeFocused();
 }
@@ -102,7 +103,7 @@ async function expectNoDocumentOverflow(page) {
 test('fallback project links do not flash before terminal boot', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('**/terminal.js', () => {});
-  await page.goto(BASE_URL, { waitUntil: 'commit' });
+  await page.goto(TERMINAL_URL, { waitUntil: 'commit' });
   await page.waitForSelector('#fallback-nav', { state: 'attached' });
 
   const preBoot = await page.evaluate(() => {
@@ -186,8 +187,8 @@ test('theme dots switch themes without reloading and retain the selected theme',
   await page.getByRole('button', { name: 'Green retro terminal' }).click();
   await expect(page.locator('body')).toHaveClass(/theme-green/);
   await expect(page.getByRole('button', { name: 'Green retro terminal' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('link', { name: 'R3LABS' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'R3LABS' })).toHaveAttribute('href', 'https://raul3.com');
+  await expect(page.getByRole('link', { name: 'RAUL3', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'RAUL3', exact: true })).toHaveAttribute('href', 'https://raul3.com');
   await expectNoDocumentOverflow(page);
 
   await page.setViewportSize({ width: 320, height: 568 });
@@ -196,7 +197,7 @@ test('theme dots switch themes without reloading and retain the selected theme',
   await page.getByRole('button', { name: 'Grey default terminal' }).click();
   await expect(page.locator('body')).not.toHaveClass(/theme-green|theme-blue/);
   await expect(page.getByRole('button', { name: 'Grey default terminal' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('link', { name: 'R3LABS' })).toBeHidden();
+  await expect(page.getByRole('link', { name: 'RAUL3', exact: true })).toBeHidden();
 });
 
 test('help output is visually dimmer than command text', async ({ page }) => {
